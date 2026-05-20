@@ -25,7 +25,11 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Budi Anggota',
                 'password' => Hash::make('password123'),
+<<<<<<< HEAD
                 'role' => 'member'
+=======
+                'role' => 'user'
+>>>>>>> 2346ec8 (feat: complete full UAP project structure)
             ]
         );
     }

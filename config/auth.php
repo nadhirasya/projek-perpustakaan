@@ -42,6 +42,14 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+<<<<<<< HEAD
+=======
+    
+        'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
+>>>>>>> 2346ec8 (feat: complete full UAP project structure)
     ],
 
     /*
