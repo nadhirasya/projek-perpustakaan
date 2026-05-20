@@ -21,7 +21,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import api from '@/axios.js'
+import api from '../../axios.js'
 
 const router = useRouter()
 const form = ref({ name: '', bio: '' })

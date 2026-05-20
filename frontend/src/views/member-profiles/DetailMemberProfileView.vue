@@ -18,11 +18,15 @@
         <span class="label">Alamat Domisili</span>
         <span class="value">{{ profile.address || '-' }}</span>
       </div>
-      
+      <div class="detail-row">
+        <span class="label">Tanggal Lahir</span>
+        <span class="value">{{ profile.date_of_birth || '-' }}</span>
+      </div>
       <div class="actions">
         <a href="#" @click.prevent="goBack" class="btn-back">← Kembali</a>
       </div>
     </div>
+    <div v-else class="loading">Memuat data...</div>
   </div>
 </template>
 
@@ -35,16 +39,21 @@ const route = useRoute()
 const router = useRouter()
 const profile = ref(null)
 
-const goBack = () => {
-  router.back()
-}
+// Header Kelompok-1 wajib disertakan
+const memberHeaders = { 'Kelompok-1': 'true' }
+
+const goBack = () => router.back()
 
 onMounted(async () => {
   try {
-    const response = await apiClient.get(`/member-profiles/${route.params.id}`)
+    const response = await apiClient.get(`/member-profiles/${route.params.id}`, {
+      headers: memberHeaders
+    })
     profile.value = response.data.data || response.data
   } catch (error) {
-    console.error('Gagal memuat detail profil.')
+    console.error('Gagal memuat detail profil.', error)
+    alert('Data tidak ditemukan.')
+    router.push('/member-profiles')
   }
 })
 </script>
@@ -58,4 +67,5 @@ onMounted(async () => {
 .title-text { font-size: 20px; font-weight: 700; color: #2c3e50; }
 .actions { margin-top: 24px; }
 .btn-back { display: inline-block; padding: 8px 16px; background: #e5e7eb; color: #374151; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.loading { text-align: center; color: #7f8c8d; padding: 40px; }
 </style>

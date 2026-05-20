@@ -31,7 +31,6 @@ class MemberProfileController extends Controller
             'address' => 'required|string',
         ]);
 
-        // logika one-to-one
         $existingProfile = MemberProfile::where('user_id', $request->user_id)->first();
         if ($existingProfile) {
             return response()->json([
@@ -47,5 +46,50 @@ class MemberProfileController extends Controller
             'message' => 'Profil berhasil dibuat', 
             'data' => $profile
         ], 201);
+    }
+    
+    public function update(Request $request, $id)
+    {
+        $profile = MemberProfile::find($id);
+
+        if (!$profile) {
+            return response()->json([
+                'success' => false, 
+                'message' => 'Profil tidak ditemukan'
+            ], 404);
+        }
+
+        $request->validate([
+            'phone' => 'sometimes|required|string',
+            'address' => 'sometimes|required|string',
+        ]);
+
+        $profile->update($request->all());
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Profil berhasil diperbarui', 
+            'data' => $profile
+        ], 200);
+    }
+
+    public function destroy($id)
+    {
+        // Pastikan satpam Middleware CheckRole sudah kamu benerin ya!
+        $profile = MemberProfile::find($id);
+
+        if (!$profile) {
+            return response()->json([
+                'success' => false, 
+                'message' => 'Profil tidak ditemukan'
+            ], 404);
+        }
+
+        $profile->delete();
+
+        return response()->json([
+            'success' => true, 
+            'message' => 'Profil berhasil dihapus'
+        ], 200);
     }
 }

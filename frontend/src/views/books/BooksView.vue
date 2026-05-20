@@ -23,7 +23,7 @@
           <th>Judul Buku</th>
           <th>Kategori</th>
           <th>Penulis</th>
-          <th>Stok</th>
+          <th>Tahun</th> <th>Stok</th>
           <th>Aksi</th>
         </tr>
       </thead>
@@ -33,7 +33,7 @@
           <td class="font-semibold">{{ book.title }}</td>
           <td>{{ book.category?.name || 'Umum' }}</td>
           <td>{{ book.author?.name || '-' }}</td>
-          <td>
+          <td>{{ book.year || '-' }}</td> <td>
             <span :class="book.stock > 0 ? 'badge-stock' : 'badge-empty'">
               {{ book.stock || 0 }} Eks
             </span>
@@ -47,7 +47,7 @@
           </td>
         </tr>
         <tr v-if="filteredBooks.length === 0">
-          <td colspan="6" class="empty-state">
+          <td colspan="7" class="empty-state">
             {{ searchQuery ? 'Buku tidak ditemukan.' : 'Belum ada data buku di database.' }}
           </td>
         </tr>
@@ -62,9 +62,8 @@ import apiClient from '../../axios.js'
 
 const books = ref([])
 const role = ref(localStorage.getItem('role') || 'anggota')
-const searchQuery = ref('') // Variabel untuk nangkep inputan pencarian
+const searchQuery = ref('')
 
-// Fungsi pintar buat filter data otomatis
 const filteredBooks = computed(() => {
   if (!searchQuery.value) return books.value
   
@@ -81,6 +80,7 @@ const filteredBooks = computed(() => {
 const fetchBooks = async () => {
   try {
     const response = await apiClient.get('/books')
+    // Pastikan data buku yang masuk sudah termasuk 'year' dan 'stock'
     books.value = response.data.data
   } catch (error) {
     console.error("Gagal mengambil data buku:", error)

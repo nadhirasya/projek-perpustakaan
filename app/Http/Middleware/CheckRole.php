@@ -9,11 +9,11 @@ class CheckRole
 {
     public function handle(Request $request, Closure $next)
     {
-        // ambil header Role dari request
-        $role = $request->header('Role');
+        // Ambil user dari token JWT
+        $user = auth('api')->user();
 
-        // cek apakah role admin
-        if ($role !== 'admin') {
+        // Cek apakah user ada dan rolenya admin
+        if (!$user || $user->role !== 'admin') {
             return response()->json([
                 'message' => 'Akses ditolak! Hanya admin.'
             ], 403);

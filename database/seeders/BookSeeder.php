@@ -9,11 +9,12 @@ class BookSeeder extends Seeder
 {
     public function run()
     {
-         Book::create([
+        Book::create([
             'title' => 'My little pony',
             'author' => 'Rachel',
             'description' => 'Cerita fiksi anak-anak',
             'category_id' => 1,
+            'year' => 2026, // Tambahkan ini
         ]);
 
         Book::create([
@@ -21,6 +22,7 @@ class BookSeeder extends Seeder
             'author' => 'John Doe',
             'description' => 'Buku dasar Laravel untuk pemula',
             'category_id' => 2,
+            'year' => 2026, // Tambahkan ini
         ]);
 
         Book::create([
@@ -28,6 +30,7 @@ class BookSeeder extends Seeder
             'author' => 'Jane Smith',
             'description' => 'Cerita sejarah yang menarik',
             'category_id' => 3,
+            'year' => 2026, // Tambahkan ini
         ]);
     }
 }

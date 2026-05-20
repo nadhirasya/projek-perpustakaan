@@ -7,18 +7,17 @@ use Illuminate\Support\Facades\Schema;
 class CreateBooksTable extends Migration
 {
     public function up()
-    {
-        Schema::create('books', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->string('author');
-            $table->text('description')->nullable();
-            $table->unsignedBigInteger('category_id'); // relasi One-to-Many
-            $table->timestamps();
-
-            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
-        });
-    }
+{
+    Schema::create('books', function (Blueprint $table) {
+        $table->id();
+        $table->string('title');
+        $table->string('author');
+        $table->text('description');
+        $table->foreignId('category_id');
+        $table->integer('year');
+        $table->timestamps();
+    });
+}
 
     public function down()
     {
